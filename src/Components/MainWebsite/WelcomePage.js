@@ -1,4 +1,4 @@
-import { Paper, Stack, Typography, Box, Container, Grid, Card, CardContent, Fade, Chip } from "@mui/material"
+import { Paper, Stack, Typography, Box, Container, Grid, Card, CardContent, Fade, Chip, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from "@mui/material"
 import SearchBar from "../SearchHotelContext/SearchBar";
 import React from "react";
 import { keyframes } from '@mui/system';
@@ -112,9 +112,9 @@ export const WelcomePage = () => {
                         <Typography variant="h5" color="inherit">
                             Book your internal meeting rooms with ease
                         </Typography>
-                        <Box>
+                        {/* <Box>
                             <SearchBar />
-                        </Box>
+                        </Box> */}
                     </Stack>
                     <Paper sx={{
                         width: '70%', justifySelf: 'center', p: 3, textAlign: 'left', backgroundColor: 'grey.50',
@@ -141,13 +141,43 @@ export const WelcomePage = () => {
                                 overflow: 'auto'
                             }}
                         >
-                            <pre style={{ margin: 0, whiteSpace: 'pre-wrap' }}>
-                                {isLoadingBookings
-                                    ? 'Loading bookings...'
-                                    : bookingsError
-                                        ? `Unable to load bookings: ${bookingsError}`
-                                        : JSON.stringify(bookingsResponse, null, 2)}
-                            </pre>
+                            {isLoadingBookings ? (
+                                <Typography>Loading bookings...</Typography>
+                            ) : bookingsError ? (
+                                <Typography>Unable to load bookings: {bookingsError}</Typography>
+                            ) : !Array.isArray(bookingsResponse) ? (
+                                <Typography>Unexpected bookings response format.</Typography>
+                            ) : bookingsResponse.length === 0 ? (
+                                <Typography>No bookings found.</Typography>
+                            ) : (
+                                <TableContainer sx={{ overflowX: 'auto' }}>
+                                    <Table size="small" sx={{ minWidth: 900 }}>
+                                        <TableHead>
+                                            <TableRow>
+                                                {['ID', 'Room', 'Capacity', 'Booked By', 'Purpose', 'Attendees', 'Start Time', 'End Time'].map((heading) => (
+                                                    <TableCell key={heading} sx={{ color: 'inherit', fontWeight: 'bold', borderColor: 'grey.700' }}>
+                                                        {heading}
+                                                    </TableCell>
+                                                ))}
+                                            </TableRow>
+                                        </TableHead>
+                                        <TableBody>
+                                            {bookingsResponse.map((booking) => (
+                                                <TableRow key={booking.id}>
+                                                    <TableCell sx={{ color: 'inherit', borderColor: 'grey.700' }}>{booking.id}</TableCell>
+                                                    <TableCell sx={{ color: 'inherit', borderColor: 'grey.700' }}>{booking.room?.name ?? '-'}</TableCell>
+                                                    <TableCell sx={{ color: 'inherit', borderColor: 'grey.700' }}>{booking.room?.capacity ?? '-'}</TableCell>
+                                                    <TableCell sx={{ color: 'inherit', borderColor: 'grey.700' }}>{booking.bookedBy ?? '-'}</TableCell>
+                                                    <TableCell sx={{ color: 'inherit', borderColor: 'grey.700' }}>{booking.purpose ?? '-'}</TableCell>
+                                                    <TableCell sx={{ color: 'inherit', borderColor: 'grey.700' }}>{booking.attendeeCount ?? '-'}</TableCell>
+                                                    <TableCell sx={{ color: 'inherit', borderColor: 'grey.700' }}>{booking.startTime ?? '-'}</TableCell>
+                                                    <TableCell sx={{ color: 'inherit', borderColor: 'grey.700' }}>{booking.endTime ?? '-'}</TableCell>
+                                                </TableRow>
+                                            ))}
+                                        </TableBody>
+                                    </Table>
+                                </TableContainer>
+                            )}
                         </Paper>
                     </Paper>
                 </Container>
