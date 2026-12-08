@@ -37,7 +37,9 @@ export const WelcomePage = () => {
 
         const fetchBookings = async () => {
             try {
-                const response = await api.get('http://localhost:8540/api/v1/bookings');
+                const response = await api.get('http://localhost:8540/api/v1/bookings', {
+                    withCredentials: false
+                });
                 if (isMounted) {
                     setBookingsResponse(response.data);
                 }
@@ -84,7 +86,7 @@ export const WelcomePage = () => {
                             animation: `${fadeInUp} 1s ease-out`,
                             p: { xs: 3, md: 6 }
                         }}>
-                        <Box sx={{
+                        {/* <Box sx={{
                             animation: `${float} 3s ease-in-out infinite`,
                             mb: 2
                         }}>
@@ -99,14 +101,14 @@ export const WelcomePage = () => {
                                     filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))'
                                 }}
                             />
-                        </Box>
-                        <Typography component="h1" variant="h3" color="inherit"
+                        </Box> */}
+                        {/* <Typography component="h1" variant="h3" color="inherit"
                             sx={{
                                 fontWeight: 'medium'
                             }}
                             gutterBottom>
                             Internal Meeting Room Booking
-                        </Typography>
+                        </Typography> */}
                         <Typography variant="h5" color="inherit">
                             Book your internal meeting rooms with ease
                         </Typography>
@@ -122,7 +124,7 @@ export const WelcomePage = () => {
                         <Box sx={{ display: 'flex', alignItems: 'center', mb: 3, justifyContent: 'center' }}>
                             <SecurityIcon sx={{ mr: 2, color: 'primary.main' }} />
                             <Typography variant="h5" component="h3">
-                                Room Booked Successfully
+                                List Room Meeting Booked Successfully
                             </Typography>
                         </Box>
                         <Typography variant="body1" sx={{ textAlign: 'center', mb: 3, color: 'text.secondary' }} gutterBottom >
