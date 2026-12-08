@@ -5,6 +5,7 @@ import { keyframes } from '@mui/system';
 import SecurityIcon from '@mui/icons-material/Security';
 import StarIcon from '@mui/icons-material/Star';
 import TravelExploreIcon from '@mui/icons-material/TravelExplore';
+import api from '../../features/interceptor';
 
 const fadeInUp = keyframes`
   from {
@@ -27,6 +28,37 @@ const float = keyframes`
 `;
 
 export const WelcomePage = () => {
+    const [bookingsResponse, setBookingsResponse] = React.useState(null);
+    const [bookingsError, setBookingsError] = React.useState('');
+    const [isLoadingBookings, setIsLoadingBookings] = React.useState(true);
+
+    React.useEffect(() => {
+        let isMounted = true;
+
+        const fetchBookings = async () => {
+            try {
+                const response = await api.get('http://localhost:8540/api/v1/bookings');
+                if (isMounted) {
+                    setBookingsResponse(response.data);
+                }
+            } catch (error) {
+                console.error('Error fetching bookings:', error);
+                if (isMounted) {
+                    setBookingsError(error.message);
+                }
+            } finally {
+                if (isMounted) {
+                    setIsLoadingBookings(false);
+                }
+            }
+        };
+
+        fetchBookings();
+        return () => {
+            isMounted = false;
+        };
+    }, []);
+
     return (
         <React.Fragment>
             <Box
@@ -90,11 +122,11 @@ export const WelcomePage = () => {
                         <Box sx={{ display: 'flex', alignItems: 'center', mb: 3, justifyContent: 'center' }}>
                             <SecurityIcon sx={{ mr: 2, color: 'primary.main' }} />
                             <Typography variant="h5" component="h3">
-                                Admin Access
+                                Room Booked Successfully
                             </Typography>
                         </Box>
                         <Typography variant="body1" sx={{ textAlign: 'center', mb: 3, color: 'text.secondary' }} gutterBottom >
-                            To view the admin dashboard, please create your admin account first in the database following this format:
+                            Meeting rooms that have been booked
                         </Typography>
                         <Paper
                             sx={{
@@ -102,18 +134,17 @@ export const WelcomePage = () => {
                                 color: 'white',
                                 p: 3,
                                 borderRadius: 2,
-                                position: 'relative',
                                 fontFamily: 'monospace',
                                 fontSize: '0.875rem',
                                 overflow: 'auto'
                             }}
                         >
                             <pre style={{ margin: 0, whiteSpace: 'pre-wrap' }}>
-                                {JSON.stringify({
-                                    email: "[adminEmail]",
-                                    role: "admin",
-                                    password: "[adminPassword]"
-                                }, null, 2)}
+                                {isLoadingBookings
+                                    ? 'Loading bookings...'
+                                    : bookingsError
+                                        ? `Unable to load bookings: ${bookingsError}`
+                                        : JSON.stringify(bookingsResponse, null, 2)}
                             </pre>
                         </Paper>
                     </Paper>

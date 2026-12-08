@@ -84,7 +84,7 @@ function MainHeader() {
                     <Box sx={{ display: 'flex', gap: 1, justifyContent: 'flex-end' }}>
                         {!isAuthenticated ?
                             (<>
-                                <Button color="inherit" variant="outlined" onClick={handleDialogOpen}>Register</Button>
+                                {/* <Button color="inherit" variant="outlined" onClick={handleDialogOpen}>Register</Button> */}
                                 <Button color="inherit" component={Link} to="/admin/login" variant="outlined">Login</Button>
                             </>) : (
                                 <>
