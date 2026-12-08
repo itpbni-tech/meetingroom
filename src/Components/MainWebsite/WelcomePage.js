@@ -86,29 +86,6 @@ export const WelcomePage = () => {
                             animation: `${fadeInUp} 1s ease-out`,
                             p: { xs: 3, md: 6 }
                         }}>
-                        {/* <Box sx={{
-                            animation: `${float} 3s ease-in-out infinite`,
-                            mb: 2
-                        }}>
-                            <Box
-                                component="img"
-                                src="/ng.png"
-                                alt="Hotel"
-                                sx={{
-                                    width: 60,
-                                    height: 60,
-                                    objectFit: 'contain',
-                                    filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.3))'
-                                }}
-                            />
-                        </Box> */}
-                        {/* <Typography component="h1" variant="h3" color="inherit"
-                            sx={{
-                                fontWeight: 'medium'
-                            }}
-                            gutterBottom>
-                            Internal Meeting Room Booking
-                        </Typography> */}
                         <Typography variant="h5" color="inherit">
                             Book your internal meeting rooms with ease
                         </Typography>
