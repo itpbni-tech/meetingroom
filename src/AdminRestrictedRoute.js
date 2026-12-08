@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux'
 function AdminRestrictedRoute({ children }) {
     //const isAuthenticated = useSelector(state => state.auth.isAuthenticated);
     const role = useSelector(state => state.auth.role);
-    if (role === 'user') {
+    if (role === 'user' || role === 'manager') {
         return children;
     }
 

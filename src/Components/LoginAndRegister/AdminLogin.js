@@ -21,8 +21,14 @@ function AdminLogin() {
         try {
             const response = await adminLogin(username.trim(), password);
             const roles = response?.roles;
+            const hasAdminRole = Array.isArray(roles) && roles.some(role =>
+                ['ROLE_ADMIN', 'ROLE_GA2'].includes(role)
+            );
+            const hasBookingRole = Array.isArray(roles) && roles.some(role =>
+                ['ROLE_MANAGER', 'ROLE_GA1'].includes(role)
+            );
 
-            if (!response?.username || !response.token || !Array.isArray(roles) || !roles.includes('ROLE_ADMIN')) {
+            if (!response?.username || !response.token || (!hasAdminRole && !hasBookingRole)) {
                 setErrorMessage('Login admin gagal. Periksa username dan password Anda.');
                 return;
             }
@@ -30,10 +36,10 @@ function AdminLogin() {
             dispatch(login({
                 username: response.username,
                 sessionKey: response.username,
-                role: 'admin',
+                role: hasAdminRole ? 'admin' : 'manager',
                 token: response.token
             }));
-            navigate('/Dashboard', { replace: true });
+            navigate(hasAdminRole ? '/Dashboard' : '/', { replace: true });
         } catch (error) {
             setErrorMessage(error.response?.data?.message || 'Tidak dapat login. Periksa username dan password Anda.');
         } finally {

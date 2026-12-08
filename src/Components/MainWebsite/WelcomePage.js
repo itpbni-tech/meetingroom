@@ -1,4 +1,4 @@
-import { Paper, Stack, Typography, Box, Container, Grid, Card, CardContent, Fade, Chip, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from "@mui/material"
+import { Alert, Button, MenuItem, Paper, Stack, TextField, Typography, Box, Container, Grid, Card, CardContent, Fade, Chip, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from "@mui/material"
 import SearchBar from "../SearchHotelContext/SearchBar";
 import React from "react";
 import { keyframes } from '@mui/system';
@@ -6,6 +6,7 @@ import SecurityIcon from '@mui/icons-material/Security';
 import StarIcon from '@mui/icons-material/Star';
 import TravelExploreIcon from '@mui/icons-material/TravelExplore';
 import api from '../../features/interceptor';
+import { useSelector } from 'react-redux';
 
 const fadeInUp = keyframes`
   from {
@@ -27,10 +28,83 @@ const float = keyframes`
   }
 `;
 
+const initialBookingForm = {
+    roomId: '',
+    bookedBy: '',
+    purpose: '',
+    attendeeCount: '',
+    startTime: '',
+    endTime: ''
+};
+
 export const WelcomePage = () => {
+    const isAuthenticated = useSelector(state => state.auth.isAuthenticated);
+    const role = useSelector(state => state.auth.role);
     const [bookingsResponse, setBookingsResponse] = React.useState(null);
     const [bookingsError, setBookingsError] = React.useState('');
     const [isLoadingBookings, setIsLoadingBookings] = React.useState(true);
+    const [rooms, setRooms] = React.useState([]);
+    const [roomsError, setRoomsError] = React.useState('');
+    const [isLoadingRooms, setIsLoadingRooms] = React.useState(true);
+    const [bookingForm, setBookingForm] = React.useState(initialBookingForm);
+    const [isSubmittingBooking, setIsSubmittingBooking] = React.useState(false);
+    const [bookingMessage, setBookingMessage] = React.useState('');
+    const [bookingError, setBookingError] = React.useState('');
+
+    const handleBookingFormChange = (event) => {
+        setBookingForm({ ...bookingForm, [event.target.name]: event.target.value });
+    };
+
+    const handleBookingSubmit = async (event) => {
+        event.preventDefault();
+        setBookingMessage('');
+        setBookingError('');
+
+        const roomId = Number(bookingForm.roomId);
+        const attendeeCount = Number(bookingForm.attendeeCount);
+        if (!Number.isInteger(roomId) || roomId < 1 || !Number.isInteger(attendeeCount) || attendeeCount < 1) {
+            setBookingError('Room ID dan jumlah peserta harus berupa bilangan bulat positif.');
+            return;
+        }
+        if (new Date(bookingForm.startTime) >= new Date(bookingForm.endTime)) {
+            setBookingError('Waktu selesai harus setelah waktu mulai.');
+            return;
+        }
+
+        setIsSubmittingBooking(true);
+        try {
+            await api.post('http://localhost:8540/api/v1/bookings', {
+                roomId,
+                bookedBy: bookingForm.bookedBy.trim(),
+                purpose: bookingForm.purpose.trim(),
+                attendeeCount,
+                startTime: bookingForm.startTime.length === 16
+                    ? `${bookingForm.startTime}:00`
+                    : bookingForm.startTime,
+                endTime: bookingForm.endTime.length === 16
+                    ? `${bookingForm.endTime}:00`
+                    : bookingForm.endTime
+            }, {
+                withCredentials: false
+            });
+            setBookingMessage('Booking room berhasil dikirim.');
+            setBookingForm(initialBookingForm);
+
+            try {
+                const response = await api.get('http://localhost:8540/api/v1/bookings', { withCredentials: false });
+                setBookingsResponse(response.data);
+                setBookingsError('');
+            } catch (error) {
+                console.error('Booking submitted, but refreshing the booking list failed:', error);
+                setBookingsError(error.message);
+            }
+        } catch (error) {
+            console.error('Error submitting room booking:', error);
+            setBookingError(error.response?.data?.message || error.message || 'Booking room gagal dikirim.');
+        } finally {
+            setIsSubmittingBooking(false);
+        }
+    };
 
     React.useEffect(() => {
         let isMounted = true;
@@ -55,7 +129,31 @@ export const WelcomePage = () => {
             }
         };
 
+        const fetchRooms = async () => {
+            try {
+                const response = await api.get('http://localhost:8540/api/v1/rooms', {
+                    withCredentials: false
+                });
+                if (!Array.isArray(response.data)) {
+                    throw new Error('Unexpected rooms response format.');
+                }
+                if (isMounted) {
+                    setRooms(response.data);
+                }
+            } catch (error) {
+                console.error('Error fetching rooms:', error);
+                if (isMounted) {
+                    setRoomsError(error.response?.data?.message || error.message);
+                }
+            } finally {
+                if (isMounted) {
+                    setIsLoadingRooms(false);
+                }
+            }
+        };
+
         fetchBookings();
+        fetchRooms();
         return () => {
             isMounted = false;
         };
@@ -93,6 +191,86 @@ export const WelcomePage = () => {
                             <SearchBar />
                         </Box> */}
                     </Stack>
+                    {isAuthenticated && role === 'manager' && (
+                        <Paper
+                            component="form"
+                            onSubmit={handleBookingSubmit}
+                            sx={{ width: '70%', justifySelf: 'center', p: 3, mb: 3, backgroundColor: 'grey.50' }}
+                            elevation={3}
+                        >
+                            <Typography variant="h5" component="h3" sx={{ mb: 2 }}>
+                                Book a meeting room
+                            </Typography>
+                            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: 2 }}>
+                                <TextField
+                                    select
+                                    required
+                                    label="Room ID"
+                                    name="roomId"
+                                    value={bookingForm.roomId}
+                                    onChange={handleBookingFormChange}
+                                    disabled={isLoadingRooms || Boolean(roomsError)}
+                                    helperText={roomsError || (isLoadingRooms ? 'Loading rooms...' : 'Select room ID, name, and capacity')}
+                                >
+                                    {rooms.map((room) => (
+                                        <MenuItem key={room.id} value={room.id}>
+                                            {`${room.id} - ${room.name} (Capacity: ${room.capacity})`}
+                                        </MenuItem>
+                                    ))}
+                                </TextField>
+                                <TextField
+                                    required
+                                    label="Booked by"
+                                    name="bookedBy"
+                                    value={bookingForm.bookedBy}
+                                    onChange={handleBookingFormChange}
+                                />
+                                <TextField
+                                    required
+                                    label="Purpose"
+                                    name="purpose"
+                                    value={bookingForm.purpose}
+                                    onChange={handleBookingFormChange}
+                                />
+                                <TextField
+                                    required
+                                    type="number"
+                                    label="Attendee count"
+                                    name="attendeeCount"
+                                    value={bookingForm.attendeeCount}
+                                    onChange={handleBookingFormChange}
+                                    inputProps={{ min: 1, step: 1 }}
+                                />
+                                <TextField
+                                    required
+                                    type="datetime-local"
+                                    label="Start time"
+                                    name="startTime"
+                                    value={bookingForm.startTime}
+                                    onChange={handleBookingFormChange}
+                                    InputLabelProps={{ shrink: true }}
+                                    inputProps={{ step: 1 }}
+                                />
+                                <TextField
+                                    required
+                                    type="datetime-local"
+                                    label="End time"
+                                    name="endTime"
+                                    value={bookingForm.endTime}
+                                    onChange={handleBookingFormChange}
+                                    InputLabelProps={{ shrink: true }}
+                                    inputProps={{ step: 1 }}
+                                />
+                                <Box sx={{ gridColumn: '1 / -1' }}>
+                                    {bookingError && <Alert severity="error" sx={{ mb: 2 }}>{bookingError}</Alert>}
+                                    {bookingMessage && <Alert severity="success" sx={{ mb: 2 }}>{bookingMessage}</Alert>}
+                                    <Button type="submit" variant="contained" disabled={isSubmittingBooking}>
+                                        {isSubmittingBooking ? 'Submitting...' : 'Submit booking'}
+                                    </Button>
+                                </Box>
+                            </Box>
+                        </Paper>
+                    )}
                     <Paper sx={{
                         width: '70%', justifySelf: 'center', p: 3, textAlign: 'left', backgroundColor: 'grey.50',
                         animation: `${fadeInUp} 1s ease-out`
