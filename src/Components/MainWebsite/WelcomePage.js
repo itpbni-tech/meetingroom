@@ -278,7 +278,7 @@ export const WelcomePage = () => {
                     }}
                         elevation={3}>
                         <Box sx={{ display: 'flex', alignItems: 'center', mb: 3, justifyContent: 'center' }}>
-                            <BookmarkIcon sx={{ mr: 2, color: 'primary.main' }} />
+                            <BookmarkIcon sx={{ mr: 2, color: 'red' }} />
                             <Typography variant="h5" component="h3">
                                 List Room Meeting Booked Successfully
                             </Typography>

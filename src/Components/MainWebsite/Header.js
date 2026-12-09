@@ -85,7 +85,22 @@ function MainHeader() {
                         {!isAuthenticated ?
                             (<>
                                 {/* <Button color="inherit" variant="outlined" onClick={handleDialogOpen}>Register</Button> */}
-                                <Button color="inherit" component={Link} to="/admin/login" variant="outlined">Login</Button>
+                                <Button
+                                  component={Link}
+                                  to="/admin/login"
+                                  variant="outlined"
+                                  sx={{
+                                    backgroundColor: 'red',
+                                    color: 'white',
+                                    borderColor: 'red',
+                                    '&:hover': {
+                                      backgroundColor: 'darkred',
+                                      borderColor: 'darkred',
+                                    },
+                                  }}
+                                >
+                                  Login
+                                </Button>
                             </>) : (
                                 <>
                                     {role === 'admin' && <Button color="inherit" component={Link} to="/Dashboard" variant="outlined">Dashboard</Button>}
