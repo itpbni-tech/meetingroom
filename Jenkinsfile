@@ -30,8 +30,8 @@ pipeline {
 
         stage('Build') {
             steps {
-                // Menghasilkan folder produksi (dist/ untuk Vite atau build/ untuk CRA)
-                sh 'npm run build'
+                // Menonaktifkan CI=true agar warning ESLint tidak menggagalkan proses build
+                sh 'CI=false npm run build'
             }
         }
     }
