@@ -186,7 +186,7 @@ export const WelcomePage = () => {
                             p: { xs: 3, md: 6 }
                         }}>
                         <Typography variant="h5" color="inherit">
-                            Book your meeting rooms with ease
+                            Book Your Meeting Rooms With EASY
                         </Typography>
                         {/* <Box>
                             <SearchBar />
@@ -277,14 +277,14 @@ export const WelcomePage = () => {
                         animation: `${fadeInUp} 1s ease-out`
                     }}
                         elevation={3}>
-                        <Box sx={{ display: 'flex', alignItems: 'center', mb: 3, justifyContent: 'center' }}>
+                        {/* <Box sx={{ display: 'flex', alignItems: 'center', mb: 3, justifyContent: 'center' }}>
                             <BookmarkIcon sx={{ mr: 2, color: 'red' }} />
                             <Typography variant="h5" component="h3">
                                 List Room Meeting Booked Successfully
                             </Typography>
-                        </Box>
-                        <Typography variant="body1" sx={{ textAlign: 'center', mb: 3, color: 'text.secondary' }} gutterBottom >
-                            Meeting rooms that have been booked
+                        </Box> */}
+                        <Typography variant="body1" sx={{ textAlign: 'left', mb: 3, color: 'text.secondary' }} gutterBottom >
+                           <BookmarkIcon sx={{ mr: 2, color: 'red' }} /> List Meeting Room Booked Successfully
                         </Typography>
                         <Paper
                             sx={{
