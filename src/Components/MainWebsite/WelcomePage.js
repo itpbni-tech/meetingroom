@@ -2,7 +2,7 @@ import { Alert, Button, MenuItem, Paper, Stack, TextField, Typography, Box, Cont
 import SearchBar from "../SearchHotelContext/SearchBar";
 import React from "react";
 import { keyframes } from '@mui/system';
-import BookmarkIcon from '@mui/icons-material/Bookmark';
+import BookIcon from '@mui/icons-material/Book';
 import StarIcon from '@mui/icons-material/Star';
 import TravelExploreIcon from '@mui/icons-material/TravelExplore';
 import api from '../../features/interceptor';
@@ -166,7 +166,7 @@ export const WelcomePage = () => {
                 component="main"
                 sx={{
                     display: 'flex',
-                    alignItems: 'center',
+                    alignItems: 'flex-start',
                     minHeight: '85vh',
                     backgroundColor: 'grey.800',
                     color: '#fff',
@@ -174,7 +174,7 @@ export const WelcomePage = () => {
                     backgroundRepeat: 'no-repeat',
                     backgroundPosition: 'center',
                     backgroundAttachment: 'fixed',
-                    backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)), url("/meeting_room.jfif")`,
+                    backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)), url("/meeting_room.jpeg")`,
 
                 }}>
                 <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 2 }}>
@@ -183,7 +183,9 @@ export const WelcomePage = () => {
                         sx={{
                             position: 'relative',
                             animation: `${fadeInUp} 1s ease-out`,
-                            p: { xs: 3, md: 6 }
+                            px: { xs: 3, md: 6 },
+                            pt: { xs: 2, md: 3 },
+                            pb: { xs: 2, md: 3 },
                         }}>
                         <Typography variant="h5" color="inherit">
                             Book Your Meeting Rooms With EASY
@@ -284,7 +286,7 @@ export const WelcomePage = () => {
                             </Typography>
                         </Box> */}
                         <Typography variant="body1" sx={{ textAlign: 'left', mb: 3, color: 'text.secondary' }} gutterBottom >
-                           <BookmarkIcon sx={{ mr: 2, color: 'red' }} /> List Meeting Room Booked Successfully
+                           <BookIcon sx={{ mr: 2, color: 'red'}} /> List Meeting Room Booked Successfully
                         </Typography>
                         <Paper
                             sx={{
