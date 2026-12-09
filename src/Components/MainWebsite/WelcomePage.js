@@ -186,7 +186,7 @@ export const WelcomePage = () => {
                             p: { xs: 3, md: 6 }
                         }}>
                         <Typography variant="h5" color="inherit">
-                            Book your internal meeting rooms with ease
+                            Book your meeting rooms with ease
                         </Typography>
                         {/* <Box>
                             <SearchBar />
