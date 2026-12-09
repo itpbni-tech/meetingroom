@@ -2,7 +2,9 @@ pipeline {
     agent any
 
     // Jika Anda menggunakan plugin NodeJS di Jenkins, aktifkan baris di bawah sesuai nama instalasi Node Anda:
-    // tools {nodejs "NodeJS-20"}
+    tools {
+        nodejs "NodeJS-20"
+        }
 
     stages {
         stage('Checkout') {
