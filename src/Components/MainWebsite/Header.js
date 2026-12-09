@@ -99,7 +99,7 @@ function MainHeader() {
                                     },
                                   }}
                                 >
-                                  Loginnn
+                                  Login
                                 </Button>
                             </>) : (
                                 <>
