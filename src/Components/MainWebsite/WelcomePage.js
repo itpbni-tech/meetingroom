@@ -74,7 +74,7 @@ export const WelcomePage = () => {
 
         setIsSubmittingBooking(true);
         try {
-            await api.post('http://localhost:8540/api/v1/bookings', {
+            await api.post('http://10.101.56.212:8540/api/v1/bookings', {
                 roomId,
                 bookedBy: bookingForm.bookedBy.trim(),
                 purpose: bookingForm.purpose.trim(),
@@ -92,7 +92,7 @@ export const WelcomePage = () => {
             setBookingForm(initialBookingForm);
 
             try {
-                const response = await api.get('http://localhost:8540/api/v1/bookings', { withCredentials: false });
+                const response = await api.get('http://10.101.56.212:8540/api/v1/bookings', { withCredentials: false });
                 setBookingsResponse(response.data);
                 setBookingsError('');
             } catch (error) {
@@ -112,7 +112,7 @@ export const WelcomePage = () => {
 
         const fetchBookings = async () => {
             try {
-                const response = await api.get('http://localhost:8540/api/v1/bookings', {
+                const response = await api.get('http://10.101.56.212:8540/api/v1/bookings', {
                     withCredentials: false
                 });
                 if (isMounted) {
@@ -132,7 +132,7 @@ export const WelcomePage = () => {
 
         const fetchRooms = async () => {
             try {
-                const response = await api.get('http://localhost:8540/api/v1/rooms', {
+                const response = await api.get('http://10.101.56.212:8540/api/v1/rooms', {
                     withCredentials: false
                 });
                 if (!Array.isArray(response.data)) {
