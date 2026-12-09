@@ -1,5 +1,5 @@
 import { Box, Container, Grid, Typography, IconButton } from '@mui/material';
-import { Instagram, Facebook, Twitter, LinkedIn } from "@mui/icons-material";
+import PublicIcon from '@mui/icons-material/Public';
 
 export default function Footer() {
 
@@ -19,18 +19,16 @@ export default function Footer() {
                             Together we Grow, Together we Build, Together we Achieve. Nusantara Group is a leading company in Indonesia that focuses on innovation and excellence in automotive sectors.
                         </Typography>
                         <Box sx={{ display: 'flex', gap: 1 }}>
-                            <IconButton size="large" sx={{ color: 'grey.50' }}>
-                                <Instagram />
-                            </IconButton>
-                            <IconButton size="large" sx={{ color: 'grey.50' }}>
-                                <Facebook />
-                            </IconButton>
-                            <IconButton size="large" sx={{ color: 'grey.50' }}>
-                                <Twitter />
-                            </IconButton>
-                            <IconButton size="large" sx={{ color: 'grey.50' }} >
-                                <LinkedIn />
-                            </IconButton>
+                          <IconButton
+                            component="a"
+                            href="http://www.nusantara-group.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            size="large"
+                            sx={{ color: 'grey.50' }}
+                          >
+                            <PublicIcon />
+                          </IconButton>
                         </Box>
                     </Grid>
 
