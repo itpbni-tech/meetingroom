@@ -52,5 +52,10 @@
   },
   "browser": {
     "fs": false
+  },
+  "jest": {
+    "transformIgnorePatterns": [
+      "node_modules/(?!(axios)/)"
+    ]
   }
 }
