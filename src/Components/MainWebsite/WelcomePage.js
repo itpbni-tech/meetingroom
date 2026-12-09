@@ -307,7 +307,7 @@ export const WelcomePage = () => {
                                 <Typography>No bookings found.</Typography>
                             ) : (
                                 <TableContainer sx={{ overflowX: 'auto' }}>
-                                    <Table size="small" sx={{ minWidth: 900 }}>
+                                    <Table size="small" sx={{ minWidth: 500 }}>
                                         <TableHead>
                                             <TableRow>
                                                 {['ID', 'Room', 'Booked By', 'Start Time', 'End Time'].map((heading) => (
