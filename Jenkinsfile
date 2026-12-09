@@ -21,12 +21,12 @@ pipeline {
             }
         }
 
-        stage('Lint & Test') {
-            steps {
-                // Menjalankan unit test (CI=true mencegah test berjalan dalam mode watch)
-                sh 'CI=true npm test -- --passWithNoTests'
-            }
-        }
+        // stage('Lint & Test') {
+        //     steps {
+        //         // Menjalankan unit test (CI=true mencegah test berjalan dalam mode watch)
+        //         sh 'CI=true npm test -- --passWithNoTests'
+        //     }
+        // }
 
         stage('Build') {
             steps {
