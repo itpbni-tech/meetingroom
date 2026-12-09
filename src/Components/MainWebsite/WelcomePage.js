@@ -2,11 +2,12 @@ import { Alert, Button, MenuItem, Paper, Stack, TextField, Typography, Box, Cont
 import SearchBar from "../SearchHotelContext/SearchBar";
 import React from "react";
 import { keyframes } from '@mui/system';
-import SecurityIcon from '@mui/icons-material/Security';
+import BookmarkIcon from '@mui/icons-material/Bookmark';
 import StarIcon from '@mui/icons-material/Star';
 import TravelExploreIcon from '@mui/icons-material/TravelExplore';
 import api from '../../features/interceptor';
 import { useSelector } from 'react-redux';
+import dayjs from 'dayjs';
 
 const fadeInUp = keyframes`
   from {
@@ -277,7 +278,7 @@ export const WelcomePage = () => {
                     }}
                         elevation={3}>
                         <Box sx={{ display: 'flex', alignItems: 'center', mb: 3, justifyContent: 'center' }}>
-                            <SecurityIcon sx={{ mr: 2, color: 'primary.main' }} />
+                            <BookmarkIcon sx={{ mr: 2, color: 'primary.main' }} />
                             <Typography variant="h5" component="h3">
                                 List Room Meeting Booked Successfully
                             </Typography>
@@ -309,7 +310,7 @@ export const WelcomePage = () => {
                                     <Table size="small" sx={{ minWidth: 900 }}>
                                         <TableHead>
                                             <TableRow>
-                                                {['ID', 'Room', 'Capacity', 'Booked By', 'Purpose', 'Attendees', 'Start Time', 'End Time'].map((heading) => (
+                                                {['ID', 'Room', 'Booked By', 'Start Time', 'End Time'].map((heading) => (
                                                     <TableCell key={heading} sx={{ color: 'inherit', fontWeight: 'bold', borderColor: 'grey.700' }}>
                                                         {heading}
                                                     </TableCell>
@@ -321,12 +322,9 @@ export const WelcomePage = () => {
                                                 <TableRow key={booking.id}>
                                                     <TableCell sx={{ color: 'inherit', borderColor: 'grey.700' }}>{booking.id}</TableCell>
                                                     <TableCell sx={{ color: 'inherit', borderColor: 'grey.700' }}>{booking.room?.name ?? '-'}</TableCell>
-                                                    <TableCell sx={{ color: 'inherit', borderColor: 'grey.700' }}>{booking.room?.capacity ?? '-'}</TableCell>
                                                     <TableCell sx={{ color: 'inherit', borderColor: 'grey.700' }}>{booking.bookedBy ?? '-'}</TableCell>
-                                                    <TableCell sx={{ color: 'inherit', borderColor: 'grey.700' }}>{booking.purpose ?? '-'}</TableCell>
-                                                    <TableCell sx={{ color: 'inherit', borderColor: 'grey.700' }}>{booking.attendeeCount ?? '-'}</TableCell>
-                                                    <TableCell sx={{ color: 'inherit', borderColor: 'grey.700' }}>{booking.startTime ?? '-'}</TableCell>
-                                                    <TableCell sx={{ color: 'inherit', borderColor: 'grey.700' }}>{booking.endTime ?? '-'}</TableCell>
+                                                    <TableCell sx={{ color: 'inherit', borderColor: 'grey.700' }}>{booking.startTime ? dayjs(booking.startTime).format('DD-MM-YY HH:mm') : '-'}</TableCell>
+                                                    <TableCell sx={{ color: 'inherit', borderColor: 'grey.700' }}>{booking.endTime ? dayjs(booking.endTime).format('DD-MM-YY HH:mm') : '-'}</TableCell>
                                                 </TableRow>
                                             ))}
                                         </TableBody>
