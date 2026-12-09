@@ -15,7 +15,7 @@ export default function Footer() {
                         <Typography variant="h5" gutterBottom>
                             Nusantara Group
                         </Typography>
-                        <Typography variant="subtitle1" sx={{ mb: 2 }}>
+                        <Typography color='grey.500' variant="subtitle1" sx={{ mb: 2 }}>
                             Together we Grow, Together we Build, Together we Achieve. Nusantara Group is a leading company in Indonesia that focuses on innovation and excellence in automotive sectors.
                         </Typography>
                         <Box sx={{ display: 'flex', gap: 1 }}>
@@ -33,7 +33,7 @@ export default function Footer() {
                     </Grid>
 
                     <Grid size={{ xs: 6, md: 3 }} >
-                        <Typography variant="subtitle1" gutterBottom fontWeight="bold">
+                        <Typography variant="subtitle1" gutterBottom fontWeight="bold" color="grey.500">
                             Support
                         </Typography>
                         <Box component="ul" sx={{ listStyle: 'none', p: 0 }}>
@@ -50,7 +50,7 @@ export default function Footer() {
                     </Grid>
 
                     <Grid size={{ xs: 6, md: 3 }} >
-                        <Typography variant="subtitle1" gutterBottom fontWeight="bold">
+                        <Typography variant="subtitle1" gutterBottom fontWeight="bold" color="grey.500">
                             Terms and settings
                         </Typography>
                         <Box component="ul" sx={{ listStyle: 'none', p: 0 }}>
@@ -67,7 +67,7 @@ export default function Footer() {
                     </Grid>
 
                     <Grid size={{ xs: 6, md: 3 }} >
-                        <Typography variant="subtitle1" gutterBottom fontWeight="bold">
+                        <Typography variant="subtitle1" gutterBottom fontWeight="bold" color="grey.500">
                             About
                         </Typography>
                         <Box component="ul" sx={{ listStyle: 'none', p: 0 }}>
