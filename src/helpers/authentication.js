@@ -1,5 +1,5 @@
 import api from '../features/interceptor';
-const USER_LOGIN = 'http://10.101.56.212:8540/api/v1/auth/login';
+const USER_LOGIN = '/auth/login';
 const USER_LOGOUT = '/user/logout';
 const USER_REGISTER = '/user/register';
 
