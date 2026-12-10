@@ -7,7 +7,6 @@ pipeline {
 
     environment {
         DEPLOY_DIR = "/var/www/nusaroom"
-        APP_NAME   = "nusaroom"
         APP_PORT   = "3000"
     }
 
@@ -37,10 +36,15 @@ pipeline {
                     rm -rf ${DEPLOY_DIR}/*
                     cp -r build/* ${DEPLOY_DIR}/
 
-                    # Pastikan serve dan pm2 tersedia, lalu restart atau start aplikasi
-                    pm2 delete ${APP_NAME} || true
-                    pm2 start npx --name "${APP_NAME}" -- serve -s ${DEPLOY_DIR} -l tcp://0.0.0.0:${APP_PORT}
-                    pm2 save
+                    # Hentikan instance serve lama pada port 3000 jika ada
+                    pkill -f "serve.*${APP_PORT}" || true
+
+                    # Jalankan serve di background dan cegah Jenkins mematikan child process
+                    BUILD_ID=dontKillMe nohup npx --yes serve -s ${DEPLOY_DIR} -l tcp://0.0.0.0:${APP_PORT} > ${DEPLOY_DIR}/serve.log 2>&1 &
+
+                    # Tunggu sebentar lalu cek apakah server aktif di port 3000
+                    sleep 3
+                    curl -I http://127.0.0.1:${APP_PORT}
                 '''
             }
         }
@@ -48,7 +52,7 @@ pipeline {
 
     post {
         success {
-            echo "Build dan Deploy ${APP_NAME} ke ${DEPLOY_DIR} (port ${APP_PORT}) berhasil!"
+            echo "Build dan Deploy nusaroom ke ${DEPLOY_DIR} (port ${APP_PORT}) berhasil!"
         }
         failure {
             echo 'Pipeline gagal. Periksa log console di atas.'
