@@ -308,7 +308,7 @@ function ViewHotels() {
                     <Grid size={{ xs: 12, md: 8, lg: 9 }}>
                         <Box sx={{ mb: 2 }}>
                             <Typography variant="h5" sx={{ fontWeight: 'bold', color: 'text.primary' }}>
-                                {displayData.isLoaded ? `${displayData.itemList.length} hotels found` : 'Searching hotels...'}
+                                {displayData.isLoaded ? `${displayData.itemList.length} rooms found` : 'Searching rooms...'}
                             </Typography>
                             <Typography variant="body2" color="text.secondary">
                                 {searchOption.location && `in ${searchOption.location}`}
@@ -342,7 +342,7 @@ function ViewHotels() {
                             <Card elevation={2} sx={{ borderRadius: 2, textAlign: 'center', py: 6 }}>
                                 <CardContent>
                                     <Typography variant="h6" color="text.secondary" gutterBottom>
-                                        No hotels found
+                                        No rooms found
                                     </Typography>
                                     <Typography variant="body2" color="text.secondary">
                                         Try adjusting your search criteria or filters

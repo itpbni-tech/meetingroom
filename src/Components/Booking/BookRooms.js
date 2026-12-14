@@ -140,7 +140,7 @@ function BookRooms() {
                                 <Card sx={{ boxShadow: 3, mb: 2 }}>
                                     <CardContent>
                                         <Typography variant="subtitle1" color="text.secondary">
-                                            Hotel Info
+                                            Room Info
                                         </Typography>
                                         <Typography variant="h6" gutterBottom>
                                             {bookingData.hotel.HotelName}

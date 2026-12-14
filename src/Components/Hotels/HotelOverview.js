@@ -118,7 +118,7 @@ const HotelOverview = ({ hotel }) => {
                 {/* Hotel Category Badge */}
                 <Chip
                     icon={<HotelIcon />}
-                    label="Hotel"
+                    label="Room"
                     sx={{
                         p: 1,
                         position: 'absolute',

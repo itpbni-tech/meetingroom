@@ -193,7 +193,7 @@ export const Dashboard = () => {
                         <ListItemIcon>
                             <HotelIcon color="primary" />
                         </ListItemIcon>
-                        <ListItemText primary="Manage Hotels" />
+                        <ListItemText primary="Manage Rooms" />
                     </ListItemButton>
                 </ListItem>
                 <ListItem disablePadding>

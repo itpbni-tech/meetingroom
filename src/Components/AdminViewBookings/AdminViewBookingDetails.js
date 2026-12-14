@@ -36,13 +36,13 @@ function AdminViewBookingDetails() {
                 </Grid>
                 <Grid container>
                     <Grid size={12}>
-                        <Typography variant="h5" gutterBottom>Hotel Info</Typography>
+                        <Typography variant="h5" gutterBottom>Room Info</Typography>
                     </Grid>
-                    <Grid size={6} variant="body1"><Typography>Hotel Id</Typography></Grid>
+                    <Grid size={6} variant="body1"><Typography>Room Id</Typography></Grid>
                     <Grid size={6} variant="body1"><Typography>{location.state.bookingDetails.hotel._id}</Typography></Grid>
-                    <Grid size={6} variant="body1"><Typography>Hotel Name</Typography></Grid>
+                    <Grid size={6} variant="body1"><Typography>Room Name</Typography></Grid>
                     <Grid size={6} variant="body1"><Typography>{location.state.bookingDetails.hotel.HotelName}</Typography></Grid>
-                    <Grid size={6} variant="body1"><Typography>Hotel Address</Typography></Grid>
+                    <Grid size={6} variant="body1"><Typography>Room Address</Typography></Grid>
                     <Grid size={6} variant="body1">
                         <Typography>
                             {location.state.bookingDetails.hotel.Address

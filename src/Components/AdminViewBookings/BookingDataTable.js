@@ -60,7 +60,7 @@ function BookingDataTable() {
     const columns = [{ field: '_id', headerName: 'ID', flex: 1 },
     {
         field: 'hotel',
-        headerName: 'Hotel Id', flex: 1
+        headerName: 'Room Id', flex: 1
     },
     {
         field: 'userId',

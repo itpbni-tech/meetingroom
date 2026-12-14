@@ -70,11 +70,11 @@ function Stats() {
                     <Card>
                         <CardContent>
                             <Typography color="textSecondary" gutterBottom>
-                                HOTELS
+                                ROOMS
                             </Typography>
                             <Typography variant="h5" color="primary">{stats.hasOwnProperty("hotels") ? stats.hotels.length : 0}</Typography>
                             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: "space-between" }}>
-                                <Link to="/Dashboard/ManageHotels">Manage Hotels</Link>
+                                <Link to="/Dashboard/ManageHotels">Manage Rooms</Link>
                                 <IconButton component={Link} to="/Dashboard/ManageHotels"><HotelIcon sx={{ "&:hover": { color: (theme) => theme.palette.primary.main } }} /></IconButton>
                             </Box>
                         </CardContent>

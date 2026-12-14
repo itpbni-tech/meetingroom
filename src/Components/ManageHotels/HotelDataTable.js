@@ -34,7 +34,7 @@ function HotelDataTable() {
     },
     {
         field: 'HotelName',
-        headerName: 'Hotel Name',
+        headerName: 'Room Name',
         width: 200,
         editable: false
     },
