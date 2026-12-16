@@ -50,6 +50,7 @@ export const WelcomePage = () => {
     const [bookingForm, setBookingForm] = React.useState(initialBookingForm);
     const [isSubmittingBooking, setIsSubmittingBooking] = React.useState(false);
     const [bookingMessage, setBookingMessage] = React.useState('');
+    const [bookingIdReversal, setBookingIdReversal] = React.useState(null);
     const [bookingError, setBookingError] = React.useState('');
 
     const handleBookingFormChange = (event) => {
@@ -59,6 +60,7 @@ export const WelcomePage = () => {
     const handleBookingSubmit = async (event) => {
         event.preventDefault();
         setBookingMessage('');
+        setBookingIdReversal(null);
         setBookingError('');
 
         const roomId = Number(bookingForm.roomId);
@@ -74,7 +76,7 @@ export const WelcomePage = () => {
 
         setIsSubmittingBooking(true);
         try {
-            await api.post('/bookings', {
+            const response = await api.post('/bookings', {
                 roomId,
                 bookedBy: bookingForm.bookedBy.trim(),
                 purpose: bookingForm.purpose.trim(),
@@ -89,6 +91,7 @@ export const WelcomePage = () => {
                 withCredentials: false
             });
             setBookingMessage('Booking room berhasil dikirim.');
+            setBookingIdReversal(response.data?.idReversal ?? null);
             setBookingForm(initialBookingForm);
 
             try {
@@ -266,7 +269,16 @@ export const WelcomePage = () => {
                                 />
                                 <Box sx={{ gridColumn: '1 / -1' }}>
                                     {bookingError && <Alert severity="error" sx={{ mb: 2 }}>{bookingError}</Alert>}
-                                    {bookingMessage && <Alert severity="success" sx={{ mb: 2 }}>{bookingMessage}</Alert>}
+                                    {bookingMessage && (
+                                        <Alert severity="success" sx={{ mb: 2 }}>
+                                            {bookingMessage}
+                                            {bookingIdReversal !== null && (
+                                                <Typography component="div">
+                                                    ID Reversal: {bookingIdReversal}
+                                                </Typography>
+                                            )}
+                                        </Alert>
+                                    )}
                                     <Button type="submit" variant="contained" disabled={isSubmittingBooking}>
                                         {isSubmittingBooking ? 'Submitting...' : 'Submit booking'}
                                     </Button>
