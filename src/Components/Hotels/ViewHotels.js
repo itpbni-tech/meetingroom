@@ -367,7 +367,7 @@ function ViewHotels() {
                                         <CardContent sx={{ p: 3 }}>
                                             <Grid container spacing={3}>
                                                 <Grid size={{ xs: 12, sm: 4 }}>
-                                                    <Link to={`/Hotels/${item._id}`} style={{ textDecoration: 'none' }}>
+                                                    <Link to={`/Rooms/${item._id}`} style={{ textDecoration: 'none' }}>
                                                         <CardMedia
                                                             component="img"
                                                             height="200"
@@ -390,7 +390,7 @@ function ViewHotels() {
                                                             <Box>
                                                                 <Typography variant="h5" gutterBottom sx={{ fontWeight: 'bold' }}>
                                                                     <Link
-                                                                        to={`/Hotels/${item._id}`}
+                                                                        to={`/Rooms/${item._id}`}
                                                                         style={{
                                                                             textDecoration: 'none',
                                                                             color: 'inherit',
@@ -436,7 +436,7 @@ function ViewHotels() {
                                                             <Button
                                                                 variant="contained"
                                                                 component={Link}
-                                                                to={`/Hotels/${item._id}`}
+                                                                to={`/Rooms/${item._id}`}
                                                                 sx={{
                                                                     borderRadius: 2,
                                                                     px: 3,

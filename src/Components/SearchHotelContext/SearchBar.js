@@ -143,7 +143,7 @@ function SearchBar() {
                 <Button
                     type="submit"
                     component={Link}
-                    to="/Hotels"
+                    to="/Rooms"
                     variant="contained"
                     startIcon={<SearchIcon />}
                     sx={{

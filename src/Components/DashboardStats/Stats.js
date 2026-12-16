@@ -3,7 +3,7 @@ import StatsContext, { StatsContextProvider } from "./StatsContext";
 import { useContext } from "react";
 import { Link } from "react-router-dom";
 import SupervisedUserCircleIcon from '@mui/icons-material/SupervisedUserCircle';
-import HotelIcon from '@mui/icons-material/Hotel';
+import MeetingRoomIcon from '@mui/icons-material/MeetingRoom';
 import PaymentIcon from '@mui/icons-material/Payment';
 import dayjs from "dayjs";
 import { Skeleton } from "@mui/material";
@@ -74,8 +74,8 @@ function Stats() {
                             </Typography>
                             <Typography variant="h5" color="primary">{stats.hasOwnProperty("hotels") ? stats.hotels.length : 0}</Typography>
                             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: "space-between" }}>
-                                <Link to="/Dashboard/ManageHotels">Manage Rooms</Link>
-                                <IconButton component={Link} to="/Dashboard/ManageHotels"><HotelIcon sx={{ "&:hover": { color: (theme) => theme.palette.primary.main } }} /></IconButton>
+                                <Link to="/Dashboard/ManageRooms">Manage Rooms</Link>
+                                <IconButton component={Link} to="/Dashboard/ManageRooms"><MeetingRoomIcon sx={{ "&:hover": { color: (theme) => theme.palette.primary.main } }} /></IconButton>
                             </Box>
                         </CardContent>
                     </Card>
@@ -91,34 +91,6 @@ function Stats() {
                                 <Link to="/Dashboard/ViewBookings">View Bookings</Link>
                                 <IconButton component={Link} to="/Dashboard/ViewBookings"><PaymentIcon sx={{ "&:hover": { color: (theme) => theme.palette.primary.main } }} /></IconButton>
                             </Box>
-                        </CardContent>
-                    </Card>
-                </Grid>
-                <Grid size={4}>
-                    <Card>
-                        <CardContent sx={{ display: 'flex', flexDirection: 'column', }}>
-                            <Typography color="textSecondary" gutterBottom>
-                                EARNINGS
-                            </Typography>
-                            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', mb: 2 }}>
-                                <Typography variant="h5">Total Earnings</Typography>
-                                <Typography variant="h5" color="primary">${stats.hasOwnProperty("bookings") ? totalRevenue.toFixed(2) : 0}</Typography>
-                            </Box>
-
-                            <Grid container spacing={2} >
-                                <Grid size={4} sx={{ textAlign: 'center' }}>
-                                    <Typography variant="h6">Last 24 Hours</Typography>
-                                    <Typography variant="h6" color="primary">${stats.hasOwnProperty("bookings") ? yesterdayRevenue.toFixed(2) : 0}</Typography>
-                                </Grid>
-                                <Grid size={4} sx={{ textAlign: 'center' }}>
-                                    <Typography variant="h6">Last Week</Typography>
-                                    <Typography variant="h6" color="primary">${stats.hasOwnProperty("bookings") ? lastWeekRevenue.toFixed(2) : 0}</Typography>
-                                </Grid>
-                                <Grid size={4} sx={{ textAlign: 'center' }}>
-                                    <Typography variant="h6">Last Month</Typography>
-                                    <Typography variant="h6" color="primary">${stats.hasOwnProperty("bookings") ? lastMonthRevenue.toFixed(2) : 0}</Typography>
-                                </Grid>
-                            </Grid>
                         </CardContent>
                     </Card>
                 </Grid>

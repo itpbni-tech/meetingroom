@@ -1,20 +1,16 @@
-# Hotel Booking System
-
-This project is a hotel booking system built using React, Material-UI, and React Hook Form. It provides functionalities for users to search and filter hotels, create bookings, and manage their profiles. Admin users have additional privileges for managing users, hotels, and bookings.
 
 ## Features
-
 - User Authentication:
     - User registration
     - User login/logout
     - Change password
-- Hotel Booking:
-    - Search and filter hotels
+- Room Booking:
+    - Search and filter rooms
     - Create bookings (admin cannot create bookings)
     - View past bookings
 - Admin Dashboard:
     - Manage users (create, view, edit, delete)
-    - View hotels
+    - View rooms
     - View bookings
     - Change own password
 
@@ -23,7 +19,7 @@ To run the project locally, follow these steps:
 1. Clone the repo
 ``` bash
 git clone [repository-url]
-cd react-hotel-booking-app
+cd react-room-booking-project
 ```
 2. Install dependencies
 ``` bash
@@ -55,7 +51,7 @@ npm start
     - Material-UI (for styling and UI components)
     - React Hook Form (for form handling)
 - Backend: The backend is available in 2 versions
-    - [Fast API + Python](https://github.com/Haowei-Huang/fast-api-backend)
-    - [Express.js + JavaScript + Node.js](https://github.com/Haowei-Huang/express-mongoDB-backend)
+    - 
+    - 
 - Database
-  - MongoDB
+  - pg

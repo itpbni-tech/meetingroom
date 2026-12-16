@@ -18,7 +18,7 @@ function Home() {
         <SearchContextProvider>
             <Routes>
                 <Route index element={<WelcomePage />} />
-                <Route path="/Hotels/*" element={<HotelHome />} />
+                <Route path="/Rooms/*" element={<HotelHome />} />
                 <Route path="/UserProfile/*" element={<ProtectedUserRoute>
                     <UserProfileHome />
                 </ProtectedUserRoute>} />

@@ -25,7 +25,8 @@ function HotelDataTable() {
         }
     };
 
-    const columns = [{ field: '_id', headerName: 'ID', width: 230 },
+    const columns = [
+        { field: '_id', headerName: 'ID', width: 20 },
     {
         field: 'isActive',
         headerName: 'isActive',
@@ -35,13 +36,7 @@ function HotelDataTable() {
     {
         field: 'HotelName',
         headerName: 'Room Name',
-        width: 200,
-        editable: false
-    },
-    {
-        field: 'Rating',
-        headerName: 'Rating',
-        width: 70,
+        width: 150,
         editable: false
     },
     {
@@ -63,24 +58,6 @@ function HotelDataTable() {
         editable: false
     },
     {
-        field: 'Province',
-        headerName: 'Province',
-        valueGetter: (value, row) => {
-            return row.Address ? `${row.Address.StateProvince}` : '';
-        },
-        width: 80,
-        editable: false
-    },
-    {
-        field: 'PostalCode',
-        headerName: 'PostalCode',
-        valueGetter: (value, row) => {
-            return row.Address ? `${row.Address.PostalCode}` : '';
-        },
-        width: 120,
-        editable: false
-    },
-    {
         field: 'Country',
         headerName: 'Country',
         valueGetter: (value, row) => {
@@ -98,7 +75,7 @@ function HotelDataTable() {
             return (
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, my: 1 }}>
                     <Button variant="outlined" color="primary" size="small" onClick={() => (handleEdit(row))}>{row.isActive ? "Deactivate" : "Activate"}</Button>
-                    <Button variant="outlined" color="primary" size="small" component={Link} to={`/Dashboard/ManageHotels/${row._id}`}>View</Button>
+                    <Button variant="outlined" color="primary" size="small" component={Link} to={`/Dashboard/ManageRooms/${row._id}`}>View</Button>
                 </Box>
             );
         }

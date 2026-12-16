@@ -9,7 +9,7 @@ import Drawer from '@mui/material/Drawer';
 import { Button, ListItem, ListItemButton, ListItemIcon, ListItemText, ListSubheader } from '@mui/material';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import SupervisedUserCircleIcon from '@mui/icons-material/SupervisedUserCircle';
-import HotelIcon from '@mui/icons-material/Hotel';
+import MeetingRoomIcon from '@mui/icons-material/MeetingRoom';
 import PaymentIcon from '@mui/icons-material/Payment';
 import KeyIcon from '@mui/icons-material/Key';
 import { Link, Route, Routes } from 'react-router-dom';
@@ -26,12 +26,23 @@ import { StatsContextProvider } from './DashboardStats/StatsContext';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
 import MuiAppBar from '@mui/material/AppBar';
-import { styled, useTheme } from '@mui/material/styles';
+import { createTheme, styled, ThemeProvider, useTheme } from '@mui/material/styles';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { userLogout } from '../helpers/authentication.js'; // import the userLogout function
 
 const drawerWidth = "15%";
+
+const dashboardTheme = createTheme({
+    palette: {
+        primary: {
+            main: '#800000',
+            light: '#A52A2A',
+            dark: '#5C0000',
+            contrastText: '#FFFFFF',
+        },
+    },
+});
 
 const Main = styled('main', { shouldForwardProp: (prop) => prop !== 'open' })( // do not forward the open prop to the DOM element
     ({ theme }) => ({
@@ -107,7 +118,8 @@ export const Dashboard = () => {
         await userLogout();
     };
 
-    return (<Box sx={{ display: 'flex' }}>
+    return (<ThemeProvider theme={dashboardTheme}>
+        <Box sx={{ display: 'flex' }}>
         <CssBaseline />
         <AppBar position="fixed" open={open}>
             <Toolbar >
@@ -189,9 +201,9 @@ export const Dashboard = () => {
                     </ListItemButton>
                 </ListItem>
                 <ListItem disablePadding>
-                    <ListItemButton component={Link} to="/Dashboard/ManageHotels">
+                    <ListItemButton component={Link} to="/Dashboard/ManageRooms">
                         <ListItemIcon>
-                            <HotelIcon color="primary" />
+                            <MeetingRoomIcon color="primary" />
                         </ListItemIcon>
                         <ListItemText primary="Manage Rooms" />
                     </ListItemButton>
@@ -235,11 +247,12 @@ export const Dashboard = () => {
             <Routes>
                 <Route index element={<StatsContextProvider><Stats /></StatsContextProvider>} />
                 <Route path="ManageUsers" element={<ManagerUsers />} />
-                <Route path="ManageHotels/*" element={<ManageHotels />} />
+                <Route path="ManageRooms/*" element={<ManageHotels />} />
                 <Route path="ViewBookings/*" element={<AdminViewBookings />} />
                 <Route path="ChangePassword" element={<ChangePassword />} />
             </Routes>
         </Main>
-    </Box>);
+        </Box>
+    </ThemeProvider>);
 };
 
