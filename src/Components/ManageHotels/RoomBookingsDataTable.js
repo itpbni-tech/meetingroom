@@ -94,7 +94,7 @@ function RoomBookingsDataTable() {
 
     const columns = [
         { field: 'id', headerName: 'Booking ID', minWidth: 50, flex: 1 },
-        { field: 'idReversal', headerName: 'Reversal ID', minWidth: 150, flex: 1 },
+        // { field: 'idReversal', headerName: 'Reversal ID', minWidth: 150, flex: 1 },
         {
             field: 'roomName',
             headerName: 'Room',

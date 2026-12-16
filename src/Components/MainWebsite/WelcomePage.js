@@ -274,7 +274,7 @@ export const WelcomePage = () => {
                                             {bookingMessage}
                                             {bookingIdReversal !== null && (
                                                 <Typography component="div">
-                                                    ID Reversal: {bookingIdReversal}
+                                                    Kode Reversal: {bookingIdReversal}
                                                 </Typography>
                                             )}
                                         </Alert>
