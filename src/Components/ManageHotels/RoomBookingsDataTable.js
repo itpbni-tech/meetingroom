@@ -176,13 +176,13 @@ function RoomBookingsDataTable() {
                 <DialogTitle>Delete booking</DialogTitle>
                 <DialogContent>
                     <DialogContentText sx={{ mb: 2 }}>
-                        Enter the reversal ID for booking {selectedBooking?.id}.
+                        Enter the reversal code for booking {selectedBooking?.id}.
                     </DialogContentText>
                     <TextField
                         autoFocus
                         required
                         fullWidth
-                        label="Reversal ID"
+                        label="Kode Reversal"
                         value={reversalId}
                         onChange={(event) => {
                             setReversalId(event.target.value);
